@@ -1,0 +1,50 @@
+﻿@model Example.Models.ViewModel.VMStudent
+@{
+    string errorMessage = TempData["errorMessage"] as string ?? "";
+    string gender = Model?.Gender ?? "male";
+}
+
+<h3>Chỉnh sửa thông tin sinh viên</h3>
+
+@if (errorMessage != "")
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<form asp-controller="Student" asp-action="EditStudentById" method="post">
+    <div class="form-group mb-2">
+        <label class="form-label">Họ tên:</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-2">
+        <label class="form-label">Ngày sinh:</label>
+        <input asp-for="Birth" type="date" class="form-control" />
+        <span asp-validation-for="Birth" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-2">
+        <label class="form-label">MSSV:</label>
+        <input asp-for="Mssv" class="form-control" />
+        <span asp-validation-for="Mssv" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-2">
+        <label class="form-label">Giới tính:</label><br />
+        @Html.RadioButton("Gender", "male", gender == "male") <label>Nam</label> &nbsp;
+        @Html.RadioButton("Gender", "female", gender == "female") <label>Nữ</label>
+        <br />
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-2">
+        <label class="form-label">URL Hình ảnh:</label>
+        <input asp-for="ImgUrl" class="form-control" />
+        <span asp-validation-for="ImgUrl" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-2">
+        <label class="form-label">Mô tả:</label>
+        <input asp-for="Description" class="form-control" />
+    </div>
+    <div class="form-group mt-3">
+        <input type="submit" value="Lưu" class="btn btn-primary" />
+        <a href="~/Student/GetAll" class="btn btn-secondary">Quay lại</a>
+    </div>
+</form>

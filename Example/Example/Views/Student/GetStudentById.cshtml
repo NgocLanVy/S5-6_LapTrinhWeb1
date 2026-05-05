@@ -1,0 +1,34 @@
+﻿@model Example.Models.Domain.Student
+
+<a class="btn btn-secondary" asp-controller="Student" asp-action="GetAll">
+    ← Trở về
+</a>
+
+<h1>Thông tin sinh viên</h1>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-3">
+            <img src="@Model.ImgUrl" class="img-thumbnail float-left" />
+        </div>
+        <div class="col-sm-9">
+            <p><span class="fw-bold">Họ tên: </span>@Model.Name</p>
+            <p><span class="fw-bold">Mã số SV: </span>@Model.Mssv</p>
+            <p><span class="fw-bold">Ngày sinh: </span>@Model.Birth?.ToString("dd/MM/yyyy")</p>
+            <p>
+                <span class="fw-bold">Giới tính: </span>
+                @if (Model.Gender == true)
+                {
+                    <span>Nam</span>
+                }
+                else
+                {
+                    <span>Nữ</span>
+                }
+            </p>
+            <p><span class="fw-bold">Mô tả: </span>@Model.Description</p>
+            <a class="btn btn-warning" href="~/Student/EditStudentById/@Model.Id">Chỉnh sửa</a>
+            <a class="btn btn-danger" href="~/Student/DelStudentById/@Model.Id">Xóa</a>
+        </div>
+    </div>
+</div>
